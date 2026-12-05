@@ -1221,6 +1221,18 @@ export function PortfolioShell({ data }: { data: PortfolioData }) {
                   <p className="footer-tagline" id="footer-tagline">
                     {profile.tagline}
                   </p>
+                  <p className="footer-tagline" style={{ marginTop: 6, fontSize: 12 }}>
+                    UI style inspired by{" "}
+                    <a
+                      href="https://jellykit.org/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ textDecoration: "underline", textUnderlineOffset: 3 }}
+                    >
+                      jellykit.org
+                    </a>{" "}
+                    · Palette from Sanzo Wada
+                  </p>
                 </div>
                 <div className="footer-links">
                   <a href="#hero">Top</a>
