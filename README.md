@@ -28,3 +28,5 @@ npm run start     # Start production server
 ```
 
 Set `NEXT_PUBLIC_SITE_URL=https://your-domain.com` in your deployment environment so canonical URLs, `sitemap.xml`, and `robots.txt` use your live domain.
+
+https://portfolio-lime-three-wzxb3hrvh7.vercel.app/
