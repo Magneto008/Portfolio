@@ -710,12 +710,15 @@ kbd {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-2);
+  flex-shrink: 0;
 }
 
 .header-hint-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--ink-2);
   transition: color var(--dur) ease;
 }
@@ -821,13 +824,21 @@ kbd {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   margin-bottom: 18px;
+}
+
+.hero-eyebrow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
 .eyebrow-dot {
   width: 9px;
   height: 9px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--accent);
   border: 1.5px solid var(--ink);
@@ -888,9 +899,10 @@ kbd {
 
 .hero-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   margin-bottom: 14px;
 }
 
@@ -911,6 +923,8 @@ kbd {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: #fcf9f2;
   color: var(--pure-ink);
   border: 1.5px solid var(--pure-ink);
@@ -1018,9 +1032,10 @@ kbd {
    ========================================================================== */
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px 16px;
   margin-bottom: 18px;
 }
 
@@ -1911,6 +1926,7 @@ kbd {
 .search-results {
   flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
@@ -1919,6 +1935,7 @@ kbd {
 
 .search-row {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1937,15 +1954,26 @@ kbd {
 }
 
 .search-row-left {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 12px;
   min-width: 0;
+  overflow: hidden;
+}
+
+.search-row-text {
+  flex: 1;
+  min-width: 0;
+  display: block;
 }
 
 .search-row-title {
   font-size: 14px;
   font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .search-row-sub {
@@ -1954,7 +1982,11 @@ kbd {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 380px;
+  width: 100%;
+}
+
+.search-row-type {
+  flex-shrink: 0;
 }
 
 .modal-foot {
@@ -2032,6 +2064,13 @@ kbd {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+@media (max-width: 1120px) {
+  .header-divider,
+  .header-hints {
+    display: none;
+  }
+}
+
 @media (max-width: 1080px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -2076,6 +2115,11 @@ kbd {
     padding: 24px 18px 64px;
     gap: 44px;
   }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
   .tool-cards-grid,
   .skills-grid,
   .experience-list,
@@ -2090,6 +2134,39 @@ kbd {
   }
   .footer-links {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 440px) {
+  .hero-card-body {
+    padding: 18px 16px;
+  }
+  .hero-card-head {
+    gap: 6px 10px;
+  }
+  .hero-card-pill {
+    font-size: 9.5px;
+    padding: 3px 8px;
+  }
+  .hero-stats-bar {
+    grid-template-columns: 1fr;
+  }
+  .hero-stat {
+    border-right: none;
+    border-bottom: 1.5px solid var(--pure-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+  }
+  .hero-stat:last-child {
+    border-bottom: none;
+  }
+  .hero-stat-label {
+    margin-bottom: 0;
+  }
+  .hero-stat-val {
+    font-size: 15px;
   }
 }
 

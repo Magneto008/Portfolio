@@ -179,7 +179,7 @@ export function SearchModal({
               setSelectedIdx(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Search projects, technologies, skills, or sections..."
+            placeholder="Search projects, skills, or sections..."
             autoComplete="off"
           />
         </div>
@@ -200,12 +200,12 @@ export function SearchModal({
                   <span className="cat-badge cat-badge--sm" data-cat={item.cat}>
                     <BadgeIcon name={item.icon} />
                   </span>
-                  <span>
+                  <span className="search-row-text">
                     <div className="search-row-title">{item.title}</div>
                     <div className="search-row-sub">{item.subtitle}</div>
                   </span>
                 </span>
-                <span className="mono-label">{item.type}</span>
+                <span className="mono-label search-row-type">{item.type}</span>
               </button>
             ))
           )}

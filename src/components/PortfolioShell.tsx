@@ -536,9 +536,11 @@ export function PortfolioShell({ data }: { data: PortfolioData }) {
               <section id="hero" className="hero-grid">
                 <div>
                   <div className="hero-eyebrow">
-                    <span className="eyebrow-dot" aria-hidden="true" />
-                    <span className="mono-label" id="hero-eyebrow-text">
-                      {profile.eyebrow}
+                    <span className="hero-eyebrow-label">
+                      <span className="eyebrow-dot" aria-hidden="true" />
+                      <span className="mono-label" id="hero-eyebrow-text">
+                        {profile.eyebrow}
+                      </span>
                     </span>
                     <span className="pill pill--yellow" id="hero-status-pill">
                       {profile.statusBadge}
